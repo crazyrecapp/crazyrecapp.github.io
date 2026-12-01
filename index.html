@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAZY REC — سجّل مكالماتك المهمة بسهولة</title>
+<style>
+@font-face{font-family:'Cairo';src:url('fonts/Cairo.ttf') format('truetype');font-weight:200 900;font-display:swap}
+:root{
+  --bg:#0A0E0E; --bg2:#0D1212; --card:#141A19; --card2:#111716;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.12);
+  --lime:#B7FF21; --teal:#00D4C6; --txt:#F1F5F1; --mut:#93A09D; --mut2:#6F7B79;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:'Cairo',system-ui,sans-serif; font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -5%, rgba(183,255,33,.10), transparent 60%),
+    radial-gradient(700px 500px at 5% 30%, rgba(0,212,198,.07), transparent 60%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(10,14,14,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:76px}
+.brand img{height:30px;width:auto}
+.navlinks{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;color:var(--mut)}
+.navlinks a:hover{color:var(--txt)}
+.navtools{display:flex;align-items:center;gap:10px}
+.lang{background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.lang:hover{color:var(--txt);border-color:var(--line2)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;border:1px solid transparent;transition:.18s}
+.btn-lime{background:var(--lime);color:#0A0E0E;box-shadow:0 6px 26px rgba(183,255,33,.18)}
+.btn-lime:hover{transform:translateY(-1px);box-shadow:0 10px 32px rgba(183,255,33,.26)}
+.btn-ghost{background:rgba(183,255,33,.09);color:var(--lime);border-color:rgba(183,255,33,.28)}
+.btn-ghost:hover{background:rgba(183,255,33,.15)}
+.btn-sm{padding:10px 18px;font-size:14px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:74px 0 60px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);background:rgba(183,255,33,.08);border:1px solid rgba(183,255,33,.22);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+h1{font-size:56px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
+h1 .hl{color:var(--lime)}
+.lead{color:var(--mut);font-size:18px;margin:20px 0 30px;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:22px;margin-top:26px;font-size:13.5px;color:var(--mut2);flex-wrap:wrap}
+.hero-meta b{color:var(--txt);font-weight:600}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center}
+.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,33,.22),transparent 65%);filter:blur(30px);top:40px}
+.phone{position:relative;width:288px;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2A3230,#121716 45%,#242C2A);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.phone::after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:82px;height:22px;background:#080B0B;border-radius:999px}
+.screen{border-radius:34px;overflow:hidden;background:#0A0E0E}
+.screen img{width:100%;height:auto}
+.float{position:absolute;background:rgba(20,26,25,.92);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;font-size:12.5px;display:flex;gap:10px;align-items:center;backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.float .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(183,255,33,.14);color:var(--lime);font-size:13px}
+.f1{top:34px;inset-inline-start:-30px}
+.f2{bottom:70px;inset-inline-end:-30px}
+.float small{display:block;color:var(--mut2);font-size:11px;line-height:1.3}
+
+/* app ui mock */
+.appui{background:#080C0C;padding:8px 12px 12px;direction:rtl;color:#EAF0EA;font-size:11px;line-height:1.5}
+.sbar{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#93A09D;padding:2px 8px 10px}
+.sbar .dots{display:flex;gap:3px;align-items:center}
+.sbar .dots i{width:9px;height:6px;border-radius:1.5px;background:#93A09D;display:block;opacity:.85}
+.ahead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 12px;font-size:13px;font-weight:700}
+.ahead .chev{color:#EAF0EA;font-size:14px}
+.ahead .more{color:#93A09D;letter-spacing:1px;font-size:14px}
+.spill{display:flex;align-items:center;gap:8px;border:1.5px solid var(--lime);border-radius:999px;padding:8px 12px;box-shadow:0 0 16px rgba(183,255,33,.22)}
+.spill svg{flex:0 0 auto}
+.spill .term{flex:1;text-align:right;color:#DDE6DD;font-size:11.5px}
+.spill .x{color:#9AA5A3;font-size:12px}
+.prow{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.pbtn{width:34px;height:34px;border-radius:50%;background:#1B2221;display:grid;place-items:center;color:#EAF0EA;flex:0 0 auto;font-size:11px}
+.pmeta{flex:1;min-width:0}
+.wave{display:flex;align-items:center;gap:2px;height:34px}
+.wave i{flex:1;background:var(--lime);border-radius:2px;display:block;min-width:1px}
+.times{display:flex;justify-content:space-between;font-size:8.5px;color:#93A09D;margin-top:4px}
+.seg{display:flex;background:#121817;border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:3px;margin:6px 0 12px}
+.seg span{flex:1;text-align:center;padding:5px 0;border-radius:999px;font-size:11px;color:#9AA5A3}
+.seg span.on{background:var(--lime);color:#0A0E0E;font-weight:700}
+.tcard{background:#111716;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 12px 10px;position:relative}
+.tcard .star{position:absolute;top:10px;inset-inline-end:10px;color:var(--lime);font-size:12px}
+.tcard p{font-size:11px;line-height:1.85;color:#DDE6DD;padding-inline-end:16px}
+.tcard mark{background:var(--lime);color:#0A0E0E;border-radius:4px;padding:0 3px;font-weight:700}
+.chips{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.chips span{background:#1B2221;border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:5px 10px;font-size:10px;color:#C9D4C9}
+.chips span.plus{width:28px;height:28px;display:grid;place-items:center;padding:0;font-size:13px}
+.abar{display:flex;justify-content:space-around;align-items:center;background:#111716;border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:10px 6px;margin-top:12px;color:#C9D4C9;font-size:12px}
+
+/* strips */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
+.strip div{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--mut);font-size:14.5px}
+.strip svg{flex:0 0 auto;color:var(--lime)}
+
+/* sections */
+section{padding:86px 0}
+.eyebrow{color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.4px;margin-bottom:12px}
+h2{font-size:38px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--mut);margin-top:14px;max-width:640px;font-size:16.5px}
+.head{margin-bottom:44px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:24px;transition:.18s}
+.card:hover{border-color:rgba(183,255,33,.24);transform:translateY(-2px)}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(183,255,33,.09);color:var(--lime);margin-bottom:16px}
+.card h3{font-size:17.5px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--mut);font-size:14.5px;line-height:1.65}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 26px;margin-top:26px}
+.mini span{color:var(--mut);font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+.mini span::before{content:"";flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--lime);margin-top:9px;opacity:.85}
+
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.18s}
+.vid:hover{border-color:rgba(183,255,33,.24);transform:translateY(-2px)}
+.vid .thumb{position:relative;aspect-ratio:16/9;background:#0b0f0f}
+.vid .thumb img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:44px;height:44px;border-radius:50%;background:rgba(10,14,14,.72);border:1px solid rgba(183,255,33,.5);display:grid;place-items:center;color:var(--lime);backdrop-filter:blur(4px)}
+.vid .cap{padding:14px 16px;font-size:14px;font-weight:600}
+.vid .cap small{display:block;color:var(--mut2);font-weight:400;font-size:12px;margin-top:3px}
+
+/* download */
+.dl{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.panel{background:linear-gradient(180deg,#131A19,#0F1514);border:1px solid var(--line);border-radius:24px;padding:32px}
+.ver{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ver b{font-size:30px;font-weight:800}
+.ver span{color:var(--mut2);font-size:14px}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 20px;margin:22px 0 26px;font-size:14px;color:var(--mut)}
+.specs i{display:block;color:var(--mut2);font-size:12px;font-style:normal;margin-bottom:2px}
+.hash{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--mut2);word-break:break-all;border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:12px;font-size:14.5px;color:var(--mut)}
+.step b{color:var(--txt);font-weight:600}
+.step::before{counter-increment:s;content:counter(s);flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(183,255,33,.1);color:var(--lime);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+
+/* activation */
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.act .card{position:relative}
+.act .num{position:absolute;top:20px;inset-inline-end:22px;font-size:13px;color:var(--mut2);font-weight:700}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mut2);font-size:13.5px}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:900px}
+.fgroup{margin:30px 0 4px;color:var(--lime);font-size:14px;font-weight:800;letter-spacing:.2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.q h4{font-size:16px;font-weight:700;margin-bottom:6px}
+.q p{color:var(--mut);font-size:14.5px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 40px;margin-top:20px}
+.fgrid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+footer .brand img{height:26px}
+footer p{color:var(--mut2);font-size:13.5px;margin-top:12px;max-width:320px}
+.flinks{display:flex;gap:34px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.flinks a:hover{color:var(--lime)}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--mut2);font-size:12.5px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:40px;padding:44px 0}
+  h1{font-size:38px} h2{font-size:29px}
+  .grid,.vids,.act{grid-template-columns:1fr 1fr}
+  .dl{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .strip{grid-template-columns:1fr;gap:12px;justify-items:start}
+  .strip div{justify-content:flex-start}
+  .mini{grid-template-columns:1fr}
+  .f1{inset-inline-start:0}.f2{inset-inline-end:0}
+  .float{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="logo-wordmark.png" alt="CRAZY REC"></a>
+    <nav class="navlinks">
+      <a href="#features" data-ar="المميزات" data-en="Features">المميزات</a>
+      <a href="#videos" data-ar="فيديوهات الشرح" data-en="Videos">فيديوهات الشرح</a>
+      <a href="#download" data-ar="التحميل" data-en="Download">التحميل</a>
+      <a href="#activate" data-ar="التفعيل" data-en="Activation">التفعيل</a>
+      <a href="#faq" data-ar="الأسئلة" data-en="FAQ">الأسئلة</a>
+    </nav>
+    <div class="navtools">
+      <button class="lang" id="langBtn">EN</button>
+      <a class="btn btn-lime btn-sm" href="#download" data-ar="حمّل التطبيق" data-en="Download app">حمّل التطبيق</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <span class="pill"><span data-ar="نسخة 2027.0.6 متاحة الآن" data-en="Version 2027.0.6 is out">نسخة 2027.0.6 متاحة الآن</span></span>
+      <h1 data-ar="سجّل مكالماتك المهمة<br><span class='hl'>بسهولة</span>" data-en="Record the calls that matter,<br><span class='hl'>easily</span>">سجّل مكالماتك المهمة<br><span class="hl">بسهولة</span></h1>
+      <p class="lead" data-ar="تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17." data-en="Automatic two-sided recording for phone calls, WhatsApp and Telegram calls, with Arabic transcription and summaries on your own device. Built for Arabic users, works up to Android 17.">تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#download" data-ar="تحميل APK مباشر" data-en="Download APK">تحميل APK مباشر</a>
+        <a class="btn btn-ghost" href="#videos" data-ar="شوف فيديوهات الشرح" data-en="Watch the tutorials">شوف فيديوهات الشرح</a>
+      </div>
+      <div class="hero-meta">
+        <span data-ar="<b>67.6 ميجا</b> · أندرويد 12 وأحدث" data-en="<b>67.6 MB</b> · Android 12+"><b>67.6 ميجا</b> · أندرويد 12 وأحدث</span>
+        <span data-ar="<b>تجربة مجانية</b> بكل المميزات ٧ أيام" data-en="<b>Free trial</b> with all features, 7 days"><b>تجربة مجانية</b> بكل المميزات ٧ أيام</span>
+        <span data-ar="<b>بدون روت</b>" data-en="<b>No root</b>"><b>بدون روت</b></span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="appui">
+            <div class="sbar"><span>10:24</span><span class="dots"><i></i><i></i><i></i></span></div>
+            <div class="ahead"><span class="chev">&#8250;</span><span>المكالمة المسجلة</span><span class="more">•••</span></div>
+            <div class="spill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B7FF21" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="term">التسليم</span>
+              <span class="x">✕</span>
+            </div>
+            <div class="prow">
+              <span class="pbtn">▶</span>
+              <div class="pmeta">
+                <div class="wave" id="wave"></div>
+                <div class="times"><span>00:00</span><span>06:24</span></div>
+              </div>
+            </div>
+            <div class="seg"><span>الملخص</span><span class="on">النص</span></div>
+            <div class="tcard">
+              <span class="star">★</span>
+              <p>تمت مناقشة تفاصيل الطلب، وتم الاتفاق على موعد <mark>التسليم</mark> يوم الخميس، وقيمة الدفع كما تم التأكيد على المتابعة بعد <mark>التسليم</mark>.</p>
+            </div>
+            <div class="chips"><span class="plus">+</span><span>الطلب ✕</span><span>التسليم ✕</span><span>الدفع ✕</span></div>
+            <div class="abar">
+              <span>☆</span><span>🏷</span><span>📝</span><span>⤴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1"><span class="dot">✓</span><div data-ar="المكالمة اتسجلت<small>من الطرفين · 06:24</small>" data-en="Call recorded<small>both sides · 06:24</small>">المكالمة اتسجلت<small>من الطرفين · 06:24</small></div></div>
+      <div class="float f2"><span class="dot">✦</span><div data-ar="الملخص جاهز<small>قرارات · مهام · نقاط</small>" data-en="Summary ready<small>decisions · tasks · points</small>">الملخص جاهز<small>قرارات · مهام · نقاط</small></div></div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="تسجيل تلقائي بدون ما تفتح التطبيق" data-en="Automatic recording without opening the app">تسجيل تلقائي بدون ما تفتح التطبيق</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg><span data-ar="صوتك ما يطلعش برا جهازك" data-en="Your audio never leaves your phone">صوتك ما يطلعش برا جهازك</span></div>
+    <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><span data-ar="قفل وتمويه وإخفاء من المعرض" data-en="App lock, disguise and gallery hide">قفل وتمويه وإخفاء من المعرض</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="المميزات" data-en="Features">المميزات</div>
+      <h2 data-ar="كل اللي محتاجه في مسجل مكالمات واحد" data-en="Everything a call recorder should do">كل اللي محتاجه في مسجل مكالمات واحد</h2>
+      <p class="sub" data-ar="المميزات دي كلها موجودة في التطبيق الحالي، مش خطة مستقبلية." data-en="Every item here exists in the current app, not a future plan.">المميزات دي كلها موجودة في التطبيق الحالي، مش خطة مستقبلية.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></div>
+        <h3 data-ar="تسجيل تلقائي من الطرفين" data-en="Automatic two-sided recording">تسجيل تلقائي من الطرفين</h3>
+        <p data-ar="الداخلة والطالعة تتسجل لوحدها. تختار الداخلة بس أو الطالعة بس أو الاتنين، والتسجيل يبدأ لما الطرف التاني يرد." data-en="Incoming and outgoing calls record on their own. Choose incoming only, outgoing only or both, and start recording when the other side answers.">الداخلة والطالعة تتسجل لوحدها. تختار الداخلة بس أو الطالعة بس أو الاتنين، والتسجيل يبدأ لما الطرف التاني يرد.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></div>
+        <h3 data-ar="مكالمات واتساب وتيليجرام وأي تطبيق" data-en="WhatsApp, Telegram and any app">مكالمات واتساب وتيليجرام وأي تطبيق</h3>
+        <p data-ar="يسجل مكالمات تطبيقات التواصل وأي صوت من تطبيقات موبايلك، وتختار أنهي تطبيقات تتسجل." data-en="Records calls in messaging apps and audio from other apps, and you choose which apps get recorded.">يسجل مكالمات تطبيقات التواصل وأي صوت من تطبيقات موبايلك، وتختار أنهي تطبيقات تتسجل.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5h16v2M9 5v14M7 19h4"/></svg></div>
+        <h3 data-ar="تفريغ صوتي على الموبايل" data-en="On-device transcription">تفريغ صوتي على الموبايل</h3>
+        <p data-ar="المكالمة تتحول لنص على جهازك، بالعربي ولغات تانية، والنص بيفرق بينك وبين الطرف التاني." data-en="Calls turn into text on your phone, in Arabic and other languages, and the text tells you apart from the other speaker.">المكالمة تتحول لنص على جهازك، بالعربي ولغات تانية، والنص بيفرق بينك وبين الطرف التاني.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h10M4 19h7"/></svg></div>
+        <h3 data-ar="ملخص ذكي لكل مكالمة" data-en="A smart summary per call">ملخص ذكي لكل مكالمة</h3>
+        <p data-ar="ملخص مقسم: قرارات، مهام، نقاط أساسية، وحاجات تستحق الحفظ — ويتكتب على الموبايل نفسه." data-en="A structured summary: decisions, tasks, key points and things worth keeping, written on the phone itself.">ملخص مقسم: قرارات، مهام، نقاط أساسية، وحاجات تستحق الحفظ — ويتكتب على الموبايل نفسه.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3 data-ar="بحث جوه كلام المكالمة" data-en="Search inside what was said">بحث جوه كلام المكالمة</h3>
+        <p data-ar="دوّر بالكلام اللي اتقال أو باسم جهة الاتصال، مع نجوم للكلام المهم، وسوم وملاحظات، وفلترة بالتاريخ والاتجاه." data-en="Search the words spoken or the contact name, with stars, tags, notes, and filters by date and direction.">دوّر بالكلام اللي اتقال أو باسم جهة الاتصال، مع نجوم للكلام المهم، وسوم وملاحظات، وفلترة بالتاريخ والاتجاه.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3 data-ar="قفل وخصوصية وتمويه" data-en="Lock, privacy and disguise">قفل وخصوصية وتمويه</h3>
+        <p data-ar="باسورد أو بصمة للتطبيق، إخفاء التسجيلات من المعرض، منع لقطات الشاشة، وتمويه على شكل آلة حاسبة أو تقويم." data-en="Password or fingerprint lock, hide recordings from the gallery, block screenshots, and disguise the app as a calculator or calendar.">باسورد أو بصمة للتطبيق، إخفاء التسجيلات من المعرض، منع لقطات الشاشة، وتمويه على شكل آلة حاسبة أو تقويم.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M17 11a5 5 0 0 1-10 0"/></svg></div>
+        <h3 data-ar="علامة على اللحظة المهمة" data-en="Mark the important moment">علامة على اللحظة المهمة</h3>
+        <p data-ar="وأنت في المكالمة دوس زرار في الإشعار، وبعد كده ترجع للحظة دي بضغطة." data-en="Tap a button in the notification during the call, then jump back to that moment with one tap.">وأنت في المكالمة دوس زرار في الإشعار، وبعد كده ترجع للحظة دي بضغطة.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16v3h16v-3M12 4v9M8.5 7.5 12 4l3.5 3.5"/></svg></div>
+        <h3 data-ar="نسخ احتياطي على جوجل درايف" data-en="Google Drive backup">نسخ احتياطي على جوجل درايف</h3>
+        <p data-ar="احفظ على الجهاز أو درايف أو الاتنين، برفع فوري أو يومي أو أسبوعي، ومسح تلقائي للتسجيلات القديمة بمدة تختارها." data-en="Keep recordings on the phone, on Drive or both, uploaded instantly, daily or weekly, with automatic cleanup after a period you choose.">احفظ على الجهاز أو درايف أو الاتنين، برفع فوري أو يومي أو أسبوعي، ومسح تلقائي للتسجيلات القديمة بمدة تختارها.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div>
+        <h3 data-ar="مشاركة وتصدير" data-en="Share and export">مشاركة وتصدير</h3>
+        <p data-ar="شارك التسجيل أو مقطع منه أو النص أو الملخص، وصدّر النص TXT أو Markdown أو SRT أو VTT أو JSON." data-en="Share the recording, a clip, the transcript or the summary, and export text as TXT, Markdown, SRT, VTT or JSON.">شارك التسجيل أو مقطع منه أو النص أو الملخص، وصدّر النص TXT أو Markdown أو SRT أو VTT أو JSON.</p>
+      </div>
+    </div>
+
+    <div class="mini">
+      <span data-ar="أكتر من وضع اتصال وتسجيل تختار بينهم لأداء أثبت على موبايلك" data-en="Several connection and recording modes for the most stable performance on your phone">أكتر من وضع اتصال وتسجيل تختار بينهم لأداء أثبت على موبايلك</span>
+      <span data-ar="قواعد لكل جهة اتصال: سجّل الكل، استبعد أرقام، أو سجّل أرقام معينة" data-en="Per-contact rules: record all, skip numbers, or record only chosen ones">قواعد لكل جهة اتصال: سجّل الكل، استبعد أرقام، أو سجّل أرقام معينة</span>
+      <span data-ar="تخطي المكالمات المخفية والدولية الداخلة أو الطالعة" data-en="Skip hidden numbers and incoming or outgoing international calls">تخطي المكالمات المخفية والدولية الداخلة أو الطالعة</span>
+      <span data-ar="التطبيق بيراقب نفسه ويقولك لو مكالمة ما اتسجلتش وليه" data-en="The app watches itself and tells you if a call was not recorded, and why">التطبيق بيراقب نفسه ويقولك لو مكالمة ما اتسجلتش وليه</span>
+      <span data-ar="وضع تشغيل هادئ بدون تنبيه — اختياري بالكامل" data-en="A quiet mode with no alert, fully optional">وضع تشغيل هادئ بدون تنبيه — اختياري بالكامل</span>
+      <span data-ar="واجهة عربية و17 لغة، وضع فاتح وغامق، وإعداد أول مرة خطوة بخطوة" data-en="Arabic and 17 other languages, light and dark mode, and step-by-step first-time setup">واجهة عربية و17 لغة، وضع فاتح وغامق، وإعداد أول مرة خطوة بخطوة</span>
+      <span data-ar="استورد أي ملف صوت (mp3، wav، m4a، ogg، opus) وفرّغه لنص" data-en="Import any audio file (mp3, wav, m4a, ogg, opus) and transcribe it">استورد أي ملف صوت (mp3، wav، m4a، ogg، opus) وفرّغه لنص</span>
+      <span data-ar="تحديثات من جوه التطبيق بحجم صغير، وتقارير أخطاء لو حصلت مشكلة" data-en="Small in-app updates, and error reports if something goes wrong">تحديثات من جوه التطبيق بحجم صغير، وتقارير أخطاء لو حصلت مشكلة</span>
+    </div>
+  </div>
+</section>
+
+<section id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="فيديوهات الشرح" data-en="Tutorials">فيديوهات الشرح</div>
+      <h2 data-ar="اتفرج على الشرح خطوة بخطوة" data-en="Watch it step by step">اتفرج على الشرح خطوة بخطوة</h2>
+      <p class="sub" data-ar="دليل الاستخدام كامل على يوتيوب: من أول تفعيل واقتران، للتسجيل التلقائي والتفريغ والملخص والنسخ الاحتياطي." data-en="The full guide on YouTube: from first activation and pairing, to auto recording, transcription, summaries and backup.">دليل الاستخدام كامل على يوتيوب: من أول تفعيل واقتران، للتسجيل التلقائي والتفريغ والملخص والنسخ الاحتياطي.</p>
+    </div>
+    <div class="vids">
+      <a class="vid" href="https://youtu.be/mx8Ff86YTHM" target="_blank" rel="noopener">
+        <div class="thumb"><img src="thumbs/mx8Ff86YTHM.jpg" alt=""><div class="play"><span>▶</span></div></div>
+        <div class="cap" data-ar="الجزء 1 — التفعيل والاقتران<small>من أول ما تفتح التطبيق</small>" data-en="Part 1 — Activation and pairing<small>From first launch</small>">الجزء 1 — التفعيل والاقتران<small>من أول ما تفتح التطبيق</small></div>
+      </a>
+      <a class="vid" href="https://youtu.be/cAsybeNBZCU" target="_blank" rel="noopener">
+        <div class="thumb"><img src="thumbs/cAsybeNBZCU.jpg" alt=""><div class="play"><span>▶</span></div></div>
+        <div class="cap" data-ar="الجزء 2 — الإعدادات والأذونات<small>خطوة بخطوة</small>" data-en="Part 2 — Settings and permissions<small>Step by step</small>">الجزء 2 — الإعدادات والأذونات<small>خطوة بخطوة</small></div>
+      </a>
+      <a class="vid" href="https://youtu.be/_9BaLATx55g" target="_blank" rel="noopener">
+        <div class="thumb"><img src="thumbs/_9BaLATx55g.jpg" alt=""><div class="play"><span>▶</span></div></div>
+        <div class="cap" data-ar="نظرة على المميزات<small>كل اللي في التطبيق</small>" data-en="Features overview<small>Everything in the app</small>">نظرة على المميزات<small>كل اللي في التطبيق</small></div>
+      </a>
+      <a class="vid" href="https://youtu.be/TmAWWezsPKw" target="_blank" rel="noopener">
+        <div class="thumb"><img src="thumbs/TmAWWezsPKw.jpg" alt=""><div class="play"><span>▶</span></div></div>
+        <div class="cap" data-ar="الجزء 7 — النسخة الاحتياطية<small>على جوجل درايف</small>" data-en="Part 7 — Backup<small>On Google Drive</small>">الجزء 7 — النسخة الاحتياطية<small>على جوجل درايف</small></div>
+      </a>
+    </div>
+    <div class="cta-row" style="margin-top:26px">
+      <a class="btn btn-ghost" href="https://www.youtube.com/channel/UCk8grJI2KZ8qUcktV_cW6SA" target="_blank" rel="noopener" data-ar="كل الفيديوهات على القناة" data-en="All videos on the channel">كل الفيديوهات على القناة</a>
+      <span class="note" data-ar="14 فيديو — دليل كامل بالعربي" data-en="14 videos — a full Arabic guide">14 فيديو — دليل كامل بالعربي</span>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="التحميل" data-en="Download">التحميل</div>
+      <h2 data-ar="نزّل آخر نسخة" data-en="Get the latest version">نزّل آخر نسخة</h2>
+      <p class="sub" data-ar="ملف APK مباشر من مستودع التحديثات الرسمي. مفيش حساب ومفيش انتظار." data-en="A direct APK from the official update repository. No account, no waiting.">ملف APK مباشر من مستودع التحديثات الرسمي. مفيش حساب ومفيش انتظار.</p>
+    </div>
+    <div class="dl">
+      <div class="panel">
+        <div class="ver"><b>2027.0.6</b><span data-ar="بناء 20641 · آخر نسخة كاملة منشورة" data-en="build 20641 · latest full release">بناء 20641 · آخر نسخة كاملة منشورة</span></div>
+        <div class="specs">
+          <div><i data-ar="الحجم" data-en="Size">الحجم</i>67.6 ميجا</div>
+          <div><i data-ar="أقل إصدار أندرويد" data-en="Minimum Android">أقل إصدار أندرويد</i>12</div>
+          <div><i data-ar="يشتغل حتى" data-en="Works up to">يشتغل حتى</i>أندرويد 17</div>
+          <div><i data-ar="التثبيت" data-en="Install">التثبيت</i><span data-ar="فوق النسخة القديمة بدون مسح البيانات" data-en="Over the old version, data kept">فوق النسخة القديمة بدون مسح البيانات</span></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="https://github.com/crazyrecapp/crazy-rec-updates/releases/download/apk-2027.0.6-build20641/CRAZY-REC-2027.0.6-build20641.apk" data-ar="تحميل APK" data-en="Download APK">تحميل APK</a>
+          <a class="btn btn-ghost" href="https://github.com/crazyrecapp/crazy-rec-updates/releases" target="_blank" rel="noopener" data-ar="كل الإصدارات" data-en="All releases">كل الإصدارات</a>
+        </div>
+        <div class="hash">SHA-256: 3d313b8bf921072e144e7d7577920b84e149d6f50df2da74b38bba29e0b8b212</div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:17px;margin-bottom:18px" data-ar="خطوات التثبيت" data-en="Install steps">خطوات التثبيت</h3>
+        <div class="steps">
+          <div class="step"><span data-ar="نزّل ملف الـ APK من الزرار اللي جنبه." data-en="Download the APK with the button beside it.">نزّل ملف الـ APK من الزرار اللي جنبه.</span></div>
+          <div class="step"><span data-ar="لو ظهر تحذير من المتصفح، اختار <b>تنزيل أي حال</b>." data-en="If the browser warns you, choose <b>Download anyway</b>.">لو ظهر تحذير من المتصفح، اختار <b>تنزيل أي حال</b>.</span></div>
+          <div class="step"><span data-ar="افتح الملف واسمح بالتثبيت من مصدر غير معروف." data-en="Open the file and allow install from unknown sources.">افتح الملف واسمح بالتثبيت من مصدر غير معروف.</span></div>
+          <div class="step"><span data-ar="لو ظهر تحذير Play Protect، اضغط <b>More details</b> ثم <b>Install anyway</b> — التطبيق مش منشور على المتجر." data-en="If Play Protect warns you, tap <b>More details</b> then <b>Install anyway</b> — the app is not on the Play Store.">لو ظهر تحذير Play Protect، اضغط <b>More details</b> ثم <b>Install anyway</b> — التطبيق مش منشور على المتجر.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="activate" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="التفعيل" data-en="Activation">التفعيل</div>
+      <h2 data-ar="احصل على تجربة مجانية بكل المميزات ٧ أيام مجانًا" data-en="Get a free 7-day trial with all features">احصل على تجربة مجانية بكل المميزات ٧ أيام مجانًا</h2>
+      <p class="sub" data-ar="جرّب التطبيق كامل بكل مميزاته مجانًا لمدة ٧ أيام. بعدها كود شخصي يشتغل على موبايل واحد، ومدته أيام أو مدى الحياة. تسجيلاتك مش بتتمسح لما التجربة تخلص." data-en="Try the full app with every feature free for 7 days. After that, a personal code for one phone, valid for a set period or for life. Your recordings are not deleted when the trial ends.">جرّب التطبيق كامل بكل مميزاته مجانًا لمدة ٧ أيام. بعدها كود شخصي يشتغل على موبايل واحد، ومدته أيام أو مدى الحياة. تسجيلاتك مش بتتمسح لما التجربة تخلص.</p>
+    </div>
+    <div class="act">
+      <div class="card"><div class="num">01</div>
+        <h3 data-ar="نزّل وثبّت" data-en="Download and install">نزّل وثبّت</h3>
+        <p data-ar="ملف APK واحد، وأقل إصدار أندرويد 12." data-en="One APK file, Android 12 or newer.">ملف APK واحد، وأقل إصدار أندرويد 12.</p>
+      </div>
+      <div class="card"><div class="num">02</div>
+        <h3 data-ar="جرّب 7 أيام مجانًا" data-en="Try 7 days free">جرّب 7 أيام مجانًا</h3>
+        <p data-ar="كود التجربة المجانية بيظهر في التطبيق أول ما تفتحه، مع زرار نسخ، وبيتفعّل في ثواني." data-en="The free trial code appears in the app on first launch, with a copy button, active in seconds.">كود التجربة المجانية بيظهر في التطبيق أول ما تفتحه، مع زرار نسخ، وبيتفعّل في ثواني.</p>
+      </div>
+      <div class="card"><div class="num">03</div>
+        <h3 data-ar="اطلب كودك الشخصي" data-en="Get your personal code">اطلب كودك الشخصي</h3>
+        <p data-ar="كلّمنا على واتساب أو تيليجرام، وابعت اسمك ورقم موبايلك، ونبعتلك الكود." data-en="Message us on WhatsApp or Telegram with your name and phone number, and we send the code.">كلّمنا على واتساب أو تيليجرام، وابعت اسمك ورقم موبايلك، ونبعتلك الكود.</p>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-lime" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" data-ar="اطلب كود على تيليجرام" data-en="Get a code on Telegram">اطلب كود على تيليجرام</a>
+      <a class="btn btn-ghost" href="https://t.me/+yY5i_wYLg9E3NmRk" target="_blank" rel="noopener" data-ar="انضم لمجموعة الدعم" data-en="Join the support group">انضم لمجموعة الدعم</a>
+      <span class="note" data-ar="الأسعار والمدة بتتحدد وقت الطلب." data-en="Prices and durations are set when you order.">الأسعار والمدة بتتحدد وقت الطلب.</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="أسئلة شائعة" data-en="FAQ">أسئلة شائعة</div>
+      <h2 data-ar="اللي بيسأل عنه الناس" data-en="What people ask">اللي بيسأل عنه الناس</h2>
+    </div>
+    <div class="faq">
+      <div class="fgroup" data-ar="التفعيل والتجربة" data-en="Activation and trial">التفعيل والتجربة</div>
+      <div class="q"><h4 data-ar="التجربة المجانية بتديني إيه؟" data-en="What does the free trial give me?">التجربة المجانية بتديني إيه؟</h4><p data-ar="كل مميزات التطبيق كاملة لمدة ٧ أيام لكل جهاز. كود التجربة بيظهر في التطبيق أول ما تفتحه، مع زرار نسخ." data-en="Every feature of the app, free for 7 days per device. The trial code appears in the app on first launch, with a copy button.">كل مميزات التطبيق كاملة لمدة ٧ أيام لكل جهاز. كود التجربة بيظهر في التطبيق أول ما تفتحه، مع زرار نسخ.</p></div>
+      <div class="q"><h4 data-ar="التسجيلات بتتمسح بعد التجربة؟" data-en="Are recordings deleted after the trial?">التسجيلات بتتمسح بعد التجربة؟</h4><p data-ar="لا. التجربة المجانية تخلص، لكن تسجيلاتك بتفضل على الموبايل." data-en="No. The free trial ends, but your recordings stay on the phone.">لا. التجربة المجانية تخلص، لكن تسجيلاتك بتفضل على الموبايل.</p></div>
+      <div class="q"><h4 data-ar="الكود الشخصي بيشتغل على كام موبايل؟" data-en="How many phones does a personal code work on?">الكود الشخصي بيشتغل على كام موبايل؟</h4><p data-ar="موبايل واحد. ومدته أيام أو مدى الحياة حسب الكود اللي بتطلبه." data-en="One phone. Its duration is a set number of days or lifetime, depending on the code you request.">موبايل واحد. ومدته أيام أو مدى الحياة حسب الكود اللي بتطلبه.</p></div>
+      <div class="q"><h4 data-ar="غيّرت موبايلي أو الكود ضاع، أعمل إيه؟" data-en="I changed my phone or lost my code, what now?">غيّرت موبايلي أو الكود ضاع، أعمل إيه؟</h4><p data-ar="كلّمنا على تيليجرام وهنجهزلك كود بديل أو فك ربط للموبايل الجديد." data-en="Message us on Telegram and we will prepare a replacement code or unlink your old phone.">كلّمنا على تيليجرام وهنجهزلك كود بديل أو فك ربط للموبايل الجديد.</p></div>
+      <div class="q"><h4 data-ar="بكام الاشتراك؟" data-en="How much does it cost?">بكام الاشتراك؟</h4><p data-ar="الأسعار والمدة بتتحدد وقت الطلب. اسأل على تيليجرام أو واتساب وهنرد عليك." data-en="Prices and durations are set when you order. Ask on Telegram or WhatsApp and we will reply.">الأسعار والمدة بتتحدد وقت الطلب. اسأل على تيليجرام أو واتساب وهنرد عليك.</p></div>
+
+      <div class="fgroup" data-ar="التسجيل" data-en="Recording">التسجيل</div>
+      <div class="q"><h4 data-ar="محتاج روت؟" data-en="Do I need root?">محتاج روت؟</h4><p data-ar="لا. التطبيق بيستخدم Shizuku عشان يسجل الطرفين من غير روت، وفيه شرح بالفيديو على القناة." data-en="No. It uses Shizuku to record both sides without root, with a video guide on the channel.">لا. التطبيق بيستخدم Shizuku عشان يسجل الطرفين من غير روت، وفيه شرح بالفيديو على القناة.</p></div>
+      <div class="q"><h4 data-ar="التسجيل تلقائي ولا لازم أشغله كل مرة؟" data-en="Is recording automatic or manual?">التسجيل تلقائي ولا لازم أشغله كل مرة؟</h4><p data-ar="تلقائي لكل المكالمات الداخلة والطالعة، وتقدر تختار الداخلة بس أو الطالعة بس أو التسجيل بإيدك. وممكن يبدأ التسجيل لما الطرف التاني يرد، مش من أول الرنة." data-en="Automatic for all incoming and outgoing calls, or choose incoming only, outgoing only, or manual. Recording can start when the other side answers, not from the first ring.">تلقائي لكل المكالمات الداخلة والطالعة، وتقدر تختار الداخلة بس أو الطالعة بس أو التسجيل بإيدك. وممكن يبدأ التسجيل لما الطرف التاني يرد، مش من أول الرنة.</p></div>
+      <div class="q"><h4 data-ar="بيسجل مكالمات واتساب وتيليجرام؟" data-en="Does it record WhatsApp and Telegram calls?">بيسجل مكالمات واتساب وتيليجرام؟</h4><p data-ar="أيوه. بيسجل مكالمات التطبيقات وأي صوت من تطبيقات الموبايل لو فعّلت الخيار، وتقدر تختار أنهي تطبيقات تتسجل." data-en="Yes. It records app calls and audio from any app on the phone when you enable the option, and you choose which apps get recorded.">أيوه. بيسجل مكالمات التطبيقات وأي صوت من تطبيقات الموبايل لو فعّلت الخيار، وتقدر تختار أنهي تطبيقات تتسجل.</p></div>
+      <div class="q"><h4 data-ar="أقدر أسجل أرقام معينة بس؟" data-en="Can I record only certain numbers?">أقدر أسجل أرقام معينة بس؟</h4><p data-ar="أيوه. فيه قواعد لكل جهة اتصال: سجّل الكل، أو اتخطى جهات معينة، أو سجّل جهات معينة بس. وتقدر كمان تتخطى الأرقام المخفية والمكالمات الدولية." data-en="Yes. Per-contact rules: record everyone, skip chosen contacts, or record only chosen contacts. You can also skip hidden numbers and international calls.">أيوه. فيه قواعد لكل جهة اتصال: سجّل الكل، أو اتخطى جهات معينة، أو سجّل جهات معينة بس. وتقدر كمان تتخطى الأرقام المخفية والمكالمات الدولية.</p></div>
+      <div class="q"><h4 data-ar="لو مكالمة ما اتسجلتش هعرف؟" data-en="Will I know if a call was not recorded?">لو مكالمة ما اتسجلتش هعرف؟</h4><p data-ar="أيوه. التطبيق بيراقب نفسه وبيحذرك لو في مكالمة ما اتسجلتش وليه، وبيقولك آخر مرة اتأكد إن التسجيل شغال." data-en="Yes. The app monitors itself, warns you if a call was not recorded and why, and shows the last time recording was confirmed working.">أيوه. التطبيق بيراقب نفسه وبيحذرك لو في مكالمة ما اتسجلتش وليه، وبيقولك آخر مرة اتأكد إن التسجيل شغال.</p></div>
+      <div class="q"><h4 data-ar="أقدر أعلّم على لحظة مهمة وأنا في المكالمة؟" data-en="Can I mark an important moment during a call?">أقدر أعلّم على لحظة مهمة وأنا في المكالمة؟</h4><p data-ar="أيوه. فيه زرار في الإشعار أثناء المكالمة، وبعدها التسجيل بيعرضها كأزرار تشغيل من اللحظة دي بالظبط." data-en="Yes. A button in the notification during the call marks the moment, and the recording shows it as a play button starting exactly there.">أيوه. فيه زرار في الإشعار أثناء المكالمة، وبعدها التسجيل بيعرضها كأزرار تشغيل من اللحظة دي بالظبط.</p></div>
+      <div class="q"><h4 data-ar="أقدر أظبط جودة الصوت؟" data-en="Can I adjust audio quality?">أقدر أظبط جودة الصوت؟</h4><p data-ar="من الإعدادات تتحكم في الصيغة، معدل البت، مصدر الصوت، وعدد القنوات." data-en="In settings you control the format, bitrate, audio source, and channel count.">من الإعدادات تتحكم في الصيغة، معدل البت، مصدر الصوت، وعدد القنوات.</p></div>
+
+      <div class="fgroup" data-ar="النص والملخص" data-en="Transcript and summary">النص والملخص</div>
+      <div class="q"><h4 data-ar="التفريغ الصوتي بيدعم العربي؟" data-en="Does transcription support Arabic?">التفريغ الصوتي بيدعم العربي؟</h4><p data-ar="أيوه، لغات كتير منها العربي والإنجليزي، أو يكتشف اللغة لوحده. والنص بيفرّق بينك وبين الطرف التاني وتقدر تسمّي كل واحد." data-en="Yes, many languages including Arabic and English, or it detects the language itself. The text tells you apart from the other speaker, and you can name each one.">أيوه، لغات كتير منها العربي والإنجليزي، أو يكتشف اللغة لوحده. والنص بيفرّق بينك وبين الطرف التاني وتقدر تسمّي كل واحد.</p></div>
+      <div class="q"><h4 data-ar="أقدر أفريغ ملف صوت عندي؟" data-en="Can I transcribe an audio file I have?">أقدر أفريغ ملف صوت عندي؟</h4><p data-ar="أيوه. استورد أي ملف mp3 أو wav أو m4a أو ogg أو opus وفرّغه لنص." data-en="Yes. Import any mp3, wav, m4a, ogg or opus file and transcribe it to text.">أيوه. استورد أي ملف mp3 أو wav أو m4a أو ogg أو opus وفرّغه لنص.</p></div>
+      <div class="q"><h4 data-ar="الملخص بيطلع إزاي؟" data-en="How does the summary come out?">الملخص بيطلع إزاي؟</h4><p data-ar="بيتكتب على الموبايل نفسه ومقسّم: ملخص، قرارات، مهام، نقاط أساسية، وحاجات تستحق الحفظ. وفيه زرار يعيد كتابته لو مش عاجبك." data-en="It is written on the phone itself, split into: summary, decisions, tasks, key points, and things worth keeping. A rewrite button regenerates it if you don't like it.">بيتكتب على الموبايل نفسه ومقسّم: ملخص، قرارات، مهام، نقاط أساسية، وحاجات تستحق الحفظ. وفيه زرار يعيد كتابته لو مش عاجبك.</p></div>
+      <div class="q"><h4 data-ar="أقدر أصدّر النص أو الملخص؟" data-en="Can I export the transcript or summary?">أقدر أصدّر النص أو الملخص؟</h4><p data-ar="النص بيتصدّر كملف TXT أو Markdown أو SRT أو VTT أو JSON. مفيش تصدير PDF في النسخة دي." data-en="The transcript exports as TXT, Markdown, SRT, VTT or JSON. There is no PDF export in this version.">النص بيتصدّر كملف TXT أو Markdown أو SRT أو VTT أو JSON. مفيش تصدير PDF في النسخة دي.</p></div>
+
+      <div class="fgroup" data-ar="الخصوصية والأمان" data-en="Privacy and security">الخصوصية والأمان</div>
+      <div class="q"><h4 data-ar="صوتي أو تسجيلاتي بتطلع برا الموبايل؟" data-en="Does my audio leave the phone?">صوتي أو تسجيلاتي بتطلع برا الموبايل؟</h4><p data-ar="التفريغ والتلخيص بيحصلوا على الجهاز نفسه. مفيش حاجة بتتبعت لسحابة غير لو فعّلتها بنفسك (زي النسخ الاحتياطي على درايف أو خدمة تفريغ بمفتاحك، وبعد موافقة صريحة منك)." data-en="Transcription and summaries run on the device. Nothing is sent to a cloud unless you turn it on yourself, like Drive backup or a transcription service with your own key, and only after your explicit consent.">التفريغ والتلخيص بيحصلوا على الجهاز نفسه. مفيش حاجة بتتبعت لسحابة غير لو فعّلتها بنفسك (زي النسخ الاحتياطي على درايف أو خدمة تفريغ بمفتاحك، وبعد موافقة صريحة منك).</p></div>
+      <div class="q"><h4 data-ar="أقدر أقفل التطبيق؟" data-en="Can I lock the app?">أقدر أقفل التطبيق؟</h4><p data-ar="أيوه. باسورد خاص بالتطبيق من ٤ لـ ١٢ رقم، منفصل عن قفل الموبايل، أو بالبصمة أو قفل الموبايل نفسه." data-en="Yes. A separate 4 to 12 digit app password, or your fingerprint or phone lock.">أيوه. باسورد خاص بالتطبيق من ٤ لـ ١٢ رقم، منفصل عن قفل الموبايل، أو بالبصمة أو قفل الموبايل نفسه.</p></div>
+      <div class="q"><h4 data-ar="أقدر أخبي التطبيق والتسجيلات؟" data-en="Can I hide the app and recordings?">أقدر أخبي التطبيق والتسجيلات؟</h4><p data-ar="أيوه. تمويه الأيقونة والاسم لآلة حاسبة أو تقويم، إخفاء التسجيلات من المعرض والتطبيقات التانية، منع لقطات الشاشة، وإخفاء إشعارات التطبيق." data-en="Yes. Disguise the icon and name as a calculator or calendar, hide recordings from the gallery and other apps, block screenshots, and hide the app's notifications.">أيوه. تمويه الأيقونة والاسم لآلة حاسبة أو تقويم، إخفاء التسجيلات من المعرض والتطبيقات التانية، منع لقطات الشاشة، وإخفاء إشعارات التطبيق.</p></div>
+      <div class="q"><h4 data-ar="فيه وضع هادئ من غير تنبيه؟" data-en="Is there a quiet mode with no alert?">فيه وضع هادئ من غير تنبيه؟</h4><p data-ar="أيوه. وضع التشغيل الهادئ بيخلي التسجيل يشتغل من غير تنبيه، وهو خيار تحت سيطرتك بالكامل." data-en="Yes. Quiet mode lets recording run with no alert, and it is an option fully under your control.">أيوه. وضع التشغيل الهادئ بيخلي التسجيل يشتغل من غير تنبيه، وهو خيار تحت سيطرتك بالكامل.</p></div>
+
+      <div class="fgroup" data-ar="التثبيت والتحديث" data-en="Install and updates">التثبيت والتحديث</div>
+      <div class="q"><h4 data-ar="ليه جوجل بلاي بيحذرني وأنا بثبّت؟" data-en="Why does Play Protect warn me?">ليه جوجل بلاي بيحذرني وأنا بثبّت؟</h4><p data-ar="لأن التطبيق مش منشور على المتجر، فبيظهر تحذير عام للمطورين غير المعروفين. اضغط More details ثم Install anyway." data-en="Because the app is not on the Play Store, so a generic unknown-developer warning appears. Tap More details, then Install anyway.">لأن التطبيق مش منشور على المتجر، فبيظهر تحذير عام للمطورين غير المعروفين. اضغط More details ثم Install anyway.</p></div>
+      <div class="q"><h4 data-ar="التطبيق بيتحدث إزاي؟" data-en="How does the app update?">التطبيق بيتحدث إزاي؟</h4><p data-ar="بيشوف لو في نسخة جديدة ويظهرلك إشعار وبانر، والتحديث بينزل بالتغييرات الصغيرة بس مش الملف كله، وبيتأكد من سلامة الملف قبل التثبيت. تقدر تفحص يدوي أو تلقائي." data-en="It checks for a new version and shows a notice and banner. The update downloads only the small changes, not the whole file, and verifies file integrity before installing. Manual or automatic checks.">بيشوف لو في نسخة جديدة ويظهرلك إشعار وبانر، والتحديث بينزل بالتغييرات الصغيرة بس مش الملف كله، وبيتأكد من سلامة الملف قبل التثبيت. تقدر تفحص يدوي أو تلقائي.</p></div>
+
+      <div class="fgroup" data-ar="الموبايل والتخزين" data-en="Phone and storage">الموبايل والتخزين</div>
+      <div class="q"><h4 data-ar="بيشتغل على أي موبايل؟" data-en="Which phones does it work on?">بيشتغل على أي موبايل؟</h4><p data-ar="أندرويد 12 وأحدث، حتى أندرويد 17. فيه أكتر من وضع اتصال عشان تختار الأنسب لموبايلك." data-en="Android 12 and newer, up to Android 17. Several connection modes help you pick what suits your phone.">أندرويد 12 وأحدث، حتى أندرويد 17. فيه أكتر من وضع اتصال عشان تختار الأنسب لموبايلك.</p></div>
+      <div class="q"><h4 data-ar="التسجيل مش واضح على موبايلي، أعمل إيه؟" data-en="Recording is not clear on my phone, what do I do?">التسجيل مش واضح على موبايلي، أعمل إيه؟</h4><p data-ar="بدّل بين أوضاع الاتصال والتسجيل المختلفة لحد ما تلاقي أنسب أداء ثابت لموبايلك، وجرّب تغيير مصدر الصوت من الإعدادات." data-en="Switch between the different connection and recording modes until you find the most stable one for your phone, and try changing the audio source in settings.">بدّل بين أوضاع الاتصال والتسجيل المختلفة لحد ما تلاقي أنسب أداء ثابت لموبايلك، وجرّب تغيير مصدر الصوت من الإعدادات.</p></div>
+      <div class="q"><h4 data-ar="التسجيلات بتترفع على جوجل درايف؟" data-en="Do recordings upload to Google Drive?">التسجيلات بتترفع على جوجل درايف؟</h4><p data-ar="إنت اللي بتختار: على الجهاز بس، أو درايف بس، أو الاتنين. والرفع لدرايف فوري بعد كل مكالمة، أو مرة كل يوم، أو مرة كل أسبوع." data-en="You choose: on the device only, Drive only, or both. Drive upload is instant after each call, daily, or weekly.">إنت اللي بتختار: على الجهاز بس، أو درايف بس، أو الاتنين. والرفع لدرايف فوري بعد كل مكالمة، أو مرة كل يوم، أو مرة كل أسبوع.</p></div>
+      <div class="q"><h4 data-ar="التطبيق بياخد مساحة قد إيه؟" data-en="How much space does the app take?">التطبيق بياخد مساحة قد إيه؟</h4><p data-ar="تحدد حد أقصى للمساحة اللي بياخدها على الموبايل، وفيه مسح تلقائي للتسجيلات القديمة بمدة تختارها، من يوم لـ 120 يوم أو للأبد، ومدة مختلفة للجهاز ولدرايف لو حبيت." data-en="You set a maximum space limit on the phone, and old recordings are auto-deleted on a schedule you choose, from 1 to 120 days or forever, with different periods for device and Drive if you like.">تحدد حد أقصى للمساحة اللي بياخدها على الموبايل، وفيه مسح تلقائي للتسجيلات القديمة بمدة تختارها، من يوم لـ 120 يوم أو للأبد، ومدة مختلفة للجهاز ولدرايف لو حبيت.</p></div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#"><img src="logo-wordmark.png" alt="CRAZY REC"></a>
+        <p data-ar="مسجل المكالمات بالعربي — تسجيل من الطرفين، تفريغ وملخص على جهازك." data-en="The Arabic call recorder — two-sided recording, transcription and summaries on your device.">مسجل المكالمات بالعربي — تسجيل من الطرفين، تفريغ وملخص على جهازك.</p>
+      </div>
+      <div class="flinks">
+        <a href="https://t.me/+yY5i_wYLg9E3NmRk" target="_blank" rel="noopener" data-ar="مجموعة تيليجرام" data-en="Telegram group">مجموعة تيليجرام</a>
+        <a href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" data-ar="الدعم على تيليجرام" data-en="Telegram support">الدعم على تيليجرام</a>
+        <a href="https://www.youtube.com/channel/UCk8grJI2KZ8qUcktV_cW6SA" target="_blank" rel="noopener" data-ar="يوتيوب" data-en="YouTube">يوتيوب</a>
+        <a href="https://github.com/crazyrecapp/crazy-rec-updates/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span data-ar="© 2026 CRAZY REC" data-en="© 2026 CRAZY REC">© 2026 CRAZY REC</span>
+      <span data-ar="Developed by Mohamed Naeem" data-en="Developed by Mohamed Naeem">Developed by Mohamed Naeem</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lang='ar';
+  document.getElementById('langBtn').addEventListener('click',function(){
+    lang = lang==='ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      el.innerHTML = el.getAttribute('data-'+lang);
+    });
+    this.textContent = lang==='ar' ? 'EN' : 'AR';
+  });
+
+  var hs=[8,14,20,26,18,10,22,30,16,9,24,32,20,12,26,34,22,14,28,20,12,24,32,18,10,22,28,16,9,20,26,14,8,18,24,12];
+  var w=document.getElementById('wave');
+  if(w){hs.forEach(function(h){var b=document.createElement('i');b.style.height=h+'px';w.appendChild(b);});}
+})();
+</script>
+</body>
+</html>
