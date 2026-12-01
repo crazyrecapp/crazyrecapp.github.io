@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* ===== FLASH SALE END DATE: change ONLY this line =====
+   Format: YYYY-MM-DDTHH:MM:SS+02:00 (Cairo time, UTC+2 in winter). 2027-01-01T00:00:00+02:00 = midnight at the start of 1 Jan 2027. */
+var FLASH_END='2027-01-01T00:00:00+02:00';
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -343,6 +349,43 @@ body{overflow-x:clip}
   .dl .panel{padding:18px}
   .ver b{font-size:24px}
 }
+
+/* ===== hero chips polish (mobile) ===== */
+@media (max-width:640px){
+  .hero-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+  .hero-meta .hm{flex-direction:column;gap:7px;padding:12px 6px;min-height:78px;font-size:12px;line-height:1.35;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);justify-content:center}
+  .hero-meta .hm svg{width:30px;height:30px;padding:7px;border-radius:10px;background:rgba(183,255,33,.12);box-sizing:border-box}
+  .hero-meta .hm:nth-child(4){order:-1;grid-column:1/-1;flex-direction:row;gap:12px;justify-content:flex-start;padding:12px 16px;min-height:0;text-align:start;border-color:rgba(183,255,33,.4);background:linear-gradient(90deg,rgba(183,255,33,.14),rgba(183,255,33,.04))}
+  .hero-meta .hm:nth-child(4) svg{width:34px;height:34px;padding:8px;background:rgba(183,255,33,.2)}
+  .hero-meta .hm:nth-child(4)>span{display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+  .hero-meta .hm:nth-child(4) .nw{display:block;font-size:12.5px}
+}
+
+/* ===== hero order (mobile): text, buttons, phones, then chips ===== */
+@media (max-width:1000px){
+  .hero>div:first-child{display:contents}
+  .hero{gap:0}
+  .hero>*{min-width:0}
+  .hero .pill{justify-self:start}
+  .hero .stage{order:5;margin-top:34px}
+  .hero .hero-meta{order:6;margin-top:22px}
+}
+
+/* ===== flash sale ===== */
+.flash{max-width:680px;margin:0 auto 22px;border-radius:22px;padding:20px 18px 18px;text-align:center;border:1px solid rgba(183,255,33,.45);background:radial-gradient(120% 140% at 50% 0%,rgba(183,255,33,.2),rgba(183,255,33,.04) 60%),#0E1413;box-shadow:0 0 34px -10px rgba(183,255,33,.4)}
+.flash .tag{display:inline-block;background:var(--lime);color:#1C2604;font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.flash h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.flash p{margin:0 0 14px;color:var(--mut);font-size:13.5px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.cd div{background:#0A0E0E;border:1px solid rgba(183,255,33,.25);border-radius:14px;padding:10px 2px 8px}
+.cd b{display:block;font-size:26px;font-weight:800;color:var(--lime);line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
+.flash .go{margin-top:14px;width:auto;display:inline-flex;padding:11px 26px;font-size:14.5px}
+.durs s{opacity:.8;font-size:13px;color:#ff9a9a;text-decoration-thickness:1.5px;margin-inline-end:4px}
+.durs input:checked+span s{opacity:.75;color:#7a1f1f}
+.durs span em{font-size:14px;opacity:1;font-weight:800}
+@media (max-width:360px){.cd b{font-size:22px}.flash{padding:16px 12px}}
+.tagline{margin:14px 0 12px;font-size:15.5px;font-weight:700;color:var(--lime);letter-spacing:.1px}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-13J32YPZJ6"></script>
@@ -395,7 +438,8 @@ document.addEventListener('DOMContentLoaded',function(){
     <div>
       <span class="pill"><span data-ar="نسخة 2027.0.8 متاحة الآن" data-en="Version 2027.0.8 is out">نسخة 2027.0.8 متاحة الآن</span></span>
       <h1 data-ar="سجّل مكالماتك <br class='b1'>المهمة <br class='b2'><span class='hl'>بسهولة</span>" data-en="Record the calls <br class='b1'>that matter, <br class='b2'><span class='hl'>easily</span>">سجّل مكالماتك <br class="b1">المهمة <br class="b2"><span class="hl">بسهولة</span></h1>
-      <p class="lead" data-ar="تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17." data-en="Automatic two-sided recording for phone calls, WhatsApp and Telegram calls, with Arabic transcription and summaries on your own device. Built for Arabic users, works up to Android 17.">تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17.</p>
+      <p class="tagline" data-ar="تطبيق تسجيل المكالمات المصمم للمستخدم العربي" data-en="The call recorder designed for Arabic users">تطبيق تسجيل المكالمات المصمم للمستخدم العربي</p>
+      <p class="lead" data-ar="تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. وشغال حتى أندرويد 17." data-en="Automatic two-sided recording for phone calls, WhatsApp and Telegram calls, with Arabic transcription and summaries on your own device. Works up to Android 17.">تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. وشغال حتى أندرويد 17.</p>
       <div class="hero-cta">
         <a class="btn btn-lime" href="#download" data-ar="تحميل APK مباشر" data-en="Download APK">تحميل APK مباشر</a>
         <a class="btn btn-ghost" href="#videos" data-ar="فيديوهات الشرح" data-en="Tutorial videos">فيديوهات الشرح</a>
@@ -610,16 +654,22 @@ document.addEventListener('DOMContentLoaded',function(){
       <h2 data-ar="اطلب كودك الشخصي" data-en="Request your personal code">اطلب كودك الشخصي</h2>
       <p class="sub" data-ar="اكتب اسمك ورقم موبايلك واختار المدة، وهنكلمك على تيليجرام." data-en="Enter your name and phone number and pick a duration. We will reply on Telegram.">اكتب اسمك ورقم موبايلك واختار المدة، وهنكلمك على تيليجرام.</p>
     </div>
+    <div class="flash" id="flash">
+      <span class="tag" data-ar="خصم ٥٠٪ لفترة محدودة" data-en="50% off, limited time">خصم ٥٠٪ لفترة محدودة</span>
+      <h3 data-ar="اشترك الآن قبل نهاية العرض" data-en="Subscribe now before the offer ends">اشترك الآن قبل نهاية العرض</h3>
+      <p id="flashEnd"></p>
+      <div class="cd"><div><b id="cdD">00</b><span data-ar="يوم" data-en="Days">يوم</span></div><div><b id="cdH">00</b><span data-ar="ساعة" data-en="Hours">ساعة</span></div><div><b id="cdM">00</b><span data-ar="دقيقة" data-en="Min">دقيقة</span></div><div><b id="cdS">00</b><span data-ar="ثانية" data-en="Sec">ثانية</span></div></div>
+    </div>
     <form class="ord" id="ordForm" novalidate autocomplete="off">
       <div class="f"><label for="oName" data-ar="الاسم" data-en="Name">الاسم</label><input id="oName" name="name" type="text" maxlength="60" autocomplete="name"></div>
       <div class="f"><label for="oPhone" data-ar="رقم الموبايل" data-en="Phone number">رقم الموبايل</label><input id="oPhone" name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" style="text-align:start"></div>
       <div class="f"><label data-ar="المدة" data-en="Duration">المدة</label>
         <div class="durs">
-          <label><input type="radio" name="dur" value="1m" checked><span><b data-ar="شهر" data-en="1 month">شهر</b><em data-ar="25 ج.م" data-en="25 EGP">25 ج.م</em></span></label>
-          <label><input type="radio" name="dur" value="3m"><span><b data-ar="3 شهور" data-en="3 months">3 شهور</b><em data-ar="60 ج.م" data-en="60 EGP">60 ج.م</em></span></label>
-          <label><input type="radio" name="dur" value="6m"><span><b data-ar="6 شهور" data-en="6 months">6 شهور</b><em data-ar="90 ج.م" data-en="90 EGP">90 ج.م</em></span></label>
-          <label><input type="radio" name="dur" value="12m"><span><b data-ar="سنة" data-en="1 year">سنة</b><em data-ar="120 ج.م" data-en="120 EGP">120 ج.م</em></span></label>
-          <label class="last"><input type="radio" name="dur" value="36m"><span><b data-ar="3 سنين" data-en="3 years">3 سنين</b><em data-ar="300 ج.م" data-en="300 EGP">300 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="1m" checked><span><b data-ar="شهر" data-en="1 month">شهر</b><em data-ar="<s>50</s> 25 ج.م" data-en="<s>50</s> 25 EGP"><s>50</s> 25 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="3m"><span><b data-ar="3 شهور" data-en="3 months">3 شهور</b><em data-ar="<s>120</s> 60 ج.م" data-en="<s>120</s> 60 EGP"><s>120</s> 60 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="6m"><span><b data-ar="6 شهور" data-en="6 months">6 شهور</b><em data-ar="<s>180</s> 90 ج.م" data-en="<s>180</s> 90 EGP"><s>180</s> 90 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="12m"><span><b data-ar="سنة" data-en="1 year">سنة</b><em data-ar="<s>240</s> 120 ج.م" data-en="<s>240</s> 120 EGP"><s>240</s> 120 ج.م</em></span></label>
+          <label class="last"><input type="radio" name="dur" value="36m"><span><b data-ar="3 سنين" data-en="3 years">3 سنين</b><em data-ar="<s>600</s> 300 ج.م" data-en="<s>600</s> 300 EGP"><s>600</s> 300 ج.م</em></span></label>
         </div>
       </div>
       <input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
@@ -759,5 +809,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 })();
 </script>
-</body>
+<script>(function(){var f=document.getElementById('flash');if(!f)return;var end=new Date(FLASH_END).getTime();var ids=['cdD','cdH','cdM','cdS'].map(function(i){return document.getElementById(i)});function p(n){return n<10?'0'+n:''+n}function t(){var d=end-Date.now();if(d<=0){f.style.display='none';document.querySelectorAll('.durs s').forEach(function(x){x.style.display='none'});return false}var s=Math.floor(d/1000);ids[0].textContent=p(Math.floor(s/86400));ids[1].textContent=p(Math.floor(s%86400/3600));ids[2].textContent=p(Math.floor(s%3600/60));ids[3].textContent=p(s%60);return true}if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})()</script><script>(function(){var p=document.getElementById('flashEnd');if(!p)return;var d=new Date(FLASH_END);function f(l){var o={timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'};return d.toLocaleDateString(l,o)}
+var m=new Date(d.getTime()-1000);function g(l){return m.toLocaleDateString(l,{timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'})}
+p.setAttribute('data-ar','العرض ينتهي نهاية يوم '+g('ar-EG')+' بتوقيت القاهرة');p.setAttribute('data-en','The offer ends at the end of '+g('en-GB')+', Cairo time');p.textContent=p.getAttribute('data-'+(document.documentElement.lang||'ar'))})()</script></body>
 </html>
