@@ -178,6 +178,32 @@ footer p{color:var(--mut2);font-size:13.5px;margin-top:12px;max-width:320px}
   .float{display:none}
 }
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-13J32YPZJ6"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-13J32YPZJ6');
+document.addEventListener('DOMContentLoaded',function(){
+  var utm={};
+  new URLSearchParams(location.search).forEach(function(v,k){if(k.indexOf('utm_')===0)utm[k]=v;});
+  document.querySelectorAll('a[href]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var h=a.href||'',ev=null;
+      if(h.indexOf('releases/download/')>-1)ev='download_click';
+      else if(h.indexOf('releases/tag/')>-1||/\/releases\/?$/.test(h))ev='all_releases_click';
+      else if(h.indexOf('t.me')>-1)ev='telegram_click';
+      else if(h.indexOf('youtube.com')>-1||h.indexOf('youtu.be')>-1)ev='youtube_click';
+      if(ev&&window.gtag){
+        var p={link_url:h,link_text:(a.innerText||'').trim().slice(0,60)};
+        Object.assign(p,utm);
+        gtag('event',ev,p);
+      }
+    });
+  });
+});
+</script>
 </head>
 <body>
 
