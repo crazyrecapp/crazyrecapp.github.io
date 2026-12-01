@@ -323,6 +323,26 @@ body{overflow-x:clip}
 .ok p{color:var(--mut);font-size:15px}
 .ok .box{margin:18px 0 0;padding:16px;border-radius:16px;border:1px dashed rgba(183,255,33,.35);background:rgba(183,255,33,.05);color:var(--txt);font-size:15px}
 @media (max-width:640px){.ord{padding:22px 18px}.durs{grid-template-columns:1fr 1fr}.durs .last{grid-column:1/-1}}
+
+/* ===== mobile polish: CTA rows side by side + tighter download card ===== */
+@media (max-width:640px){
+  .hero-cta,.cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  .hero-cta .btn,.cta-row .btn{width:100%;justify-content:center;text-align:center;min-height:46px;padding:12px 10px;font-size:14px;line-height:1.25;white-space:normal}
+  .dl .panel{padding:22px}
+  .ver{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:0 0 14px;border-bottom:1px solid rgba(183,255,33,.18)}
+  .ver b{font-size:28px;line-height:1;letter-spacing:-.3px}
+  .ver span{font-size:12.5px;color:var(--mut2)}
+  .specs{grid-template-columns:1fr;gap:0;margin:16px 0 18px;padding:2px 14px;font-size:14px;color:var(--txt);font-weight:600;background:rgba(255,255,255,.018);border:1px solid rgba(255,255,255,.05);border-radius:16px}
+  .specs>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055);text-align:end}
+  .specs>div:last-child{border-bottom:0}
+  .specs i{margin:0;font-size:12.5px;font-weight:400;flex:0 0 auto;text-align:start}
+  .cta-row{margin-top:0}
+}
+@media (max-width:360px){
+  .hero-cta .btn,.cta-row .btn{font-size:12.5px;padding:11px 6px;min-height:44px;letter-spacing:0}
+  .dl .panel{padding:18px}
+  .ver b{font-size:24px}
+}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-13J32YPZJ6"></script>
@@ -365,7 +385,7 @@ document.addEventListener('DOMContentLoaded',function(){
     </nav>
     <div class="navtools">
       <button class="lang" id="langBtn">EN</button>
-      <a class="btn btn-lime btn-sm" href="#download" data-ar="حمّل التطبيق" data-en="Download app">حمّل التطبيق</a>
+      <a class="btn btn-lime btn-sm" href="#download" data-ar="تحميل التطبيق" data-en="Download app">تحميل التطبيق</a>
     </div>
   </div>
 </header>
