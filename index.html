@@ -47,6 +47,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rg
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lime);background:rgba(183,255,33,.08);border:1px solid rgba(183,255,33,.22);border-radius:999px;padding:6px 14px;margin-bottom:22px}
 h1{font-size:56px;line-height:1.18;font-weight:800;letter-spacing:-.5px}
 h1 .hl{color:var(--lime)}
+h1 br.b1{display:none}
 .lead{color:var(--mut);font-size:18px;margin:20px 0 30px;max-width:520px}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 .hero-meta{display:flex;gap:22px;margin-top:26px;font-size:13.5px;color:var(--mut2);flex-wrap:wrap}
@@ -54,7 +55,7 @@ h1 .hl{color:var(--lime)}
 
 /* phone */
 .stage{position:relative;display:flex;justify-content:center}
-.glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,33,.22),transparent 65%);filter:blur(30px);top:40px}
+.glow{position:absolute;width:380px;max-width:100%;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(183,255,33,.22),transparent 65%);filter:blur(30px);top:40px}
 .phone{position:relative;width:288px;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2A3230,#121716 45%,#242C2A);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
 .phone::after{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:82px;height:22px;background:#080B0B;border-radius:999px}
 .screen{border-radius:34px;overflow:hidden;background:#0A0E0E}
@@ -171,11 +172,79 @@ footer p{color:var(--mut2);font-size:13.5px;margin-top:12px;max-width:320px}
   .grid,.vids,.act{grid-template-columns:1fr 1fr}
   .dl{grid-template-columns:1fr}
   .navlinks{display:none}
+  .navtools{margin-inline-start:auto}
   .strip{grid-template-columns:1fr;gap:12px;justify-items:start}
   .strip div{justify-content:flex-start}
   .mini{grid-template-columns:1fr}
   .f1{inset-inline-start:0}.f2{inset-inline-end:0}
   .float{display:none}
+}
+
+/* ---- liquid glass header controls: dark glass pill + glowing lime rim ---- */
+.navtools .btn,.lang{
+  position:relative;isolation:isolate;
+  background:linear-gradient(180deg,rgba(26,34,33,.78),rgba(9,13,13,.66));
+  -webkit-backdrop-filter:blur(14px) saturate(170%);
+  backdrop-filter:blur(14px) saturate(170%);
+  border:1px solid rgba(183,255,33,.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 0 16px rgba(183,255,33,.10),
+    0 0 14px rgba(183,255,33,.30),
+    0 6px 20px rgba(0,0,0,.55);
+  color:#fff;
+  text-shadow:0 1px 1px rgba(0,0,0,.5);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease;
+}
+.navtools .btn-lime{
+  border-color:rgba(183,255,33,.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.26),
+    inset 0 0 20px rgba(183,255,33,.20),
+    0 0 20px rgba(183,255,33,.5),
+    0 8px 24px rgba(0,0,0,.6);
+}
+.navtools .btn:hover,.lang:hover{
+  transform:translateY(-1px);
+  border-color:rgba(183,255,33,.9);
+  background:linear-gradient(180deg,rgba(34,44,42,.86),rgba(12,17,17,.72));
+}
+.navtools .btn-lime:hover{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.3),
+    inset 0 0 24px rgba(183,255,33,.28),
+    0 0 30px rgba(183,255,33,.6),
+    0 10px 28px rgba(0,0,0,.62);
+}
+.navtools .btn:active,.lang:active{transform:translateY(0) scale(.99)}
+.lang{color:rgba(255,255,255,.92);font-weight:700;letter-spacing:.05em;border-color:rgba(183,255,33,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 10px rgba(183,255,33,.18),0 5px 16px rgba(0,0,0,.5)}
+.lang:hover{color:#fff}
+
+body{overflow-x:clip}
+
+/* ---- mobile header sizing ---- */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header .nav{height:auto;padding:9px 16px;gap:10px}
+  .brand{flex:0 0 auto}
+  .brand img{height:22px}
+  .navtools{gap:7px}
+  .navtools .btn,.lang{flex:0 0 auto;white-space:nowrap}
+  .navtools .btn-sm{padding:8px 14px;font-size:13px}
+  .lang{padding:8px 13px;font-size:11.5px}
+  .grid,.vids,.act{grid-template-columns:1fr;gap:14px}
+  .card{padding:20px}
+  .hero-meta{gap:6px 18px;font-size:12.5px;justify-content:center}
+  /* headline: keep the first line whole so the lime word lands on line 2, not alone on line 3 */
+  h1{font-size:clamp(30px,11vw,44px);letter-spacing:-.3px;text-wrap:balance}
+  h1 br.b1{display:inline}
+  h1 br.b2{display:none}
+  html[lang="en"] .hero h1{font-size:clamp(26px,9vw,36px)}
+}
+@media (max-width:360px){
+  .brand img{height:20px}
+  .navtools .btn-sm{padding:8px 11px;font-size:12px}
+  .lang{padding:8px 9px;font-size:11px}
 }
 </style>
 <!-- Google Analytics 4 -->
@@ -228,7 +297,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <section class="hero">
     <div>
       <span class="pill"><span data-ar="نسخة 2027.0.6 متاحة الآن" data-en="Version 2027.0.6 is out">نسخة 2027.0.6 متاحة الآن</span></span>
-      <h1 data-ar="سجّل مكالماتك المهمة<br><span class='hl'>بسهولة</span>" data-en="Record the calls that matter,<br><span class='hl'>easily</span>">سجّل مكالماتك المهمة<br><span class="hl">بسهولة</span></h1>
+      <h1 data-ar="سجّل مكالماتك <br class='b1'>المهمة <br class='b2'><span class='hl'>بسهولة</span>" data-en="Record the calls <br class='b1'>that matter, <br class='b2'><span class='hl'>easily</span>">سجّل مكالماتك <br class="b1">المهمة <br class="b2"><span class="hl">بسهولة</span></h1>
       <p class="lead" data-ar="تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17." data-en="Automatic two-sided recording for phone calls, WhatsApp and Telegram calls, with Arabic transcription and summaries on your own device. Built for Arabic users, works up to Android 17.">تسجيل تلقائي من الطرفين لمكالمات الموبايل ومكالمات واتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك نفسه. مصمم للمستخدم العربي، وشغال حتى أندرويد 17.</p>
       <div class="hero-cta">
         <a class="btn btn-lime" href="#download" data-ar="تحميل APK مباشر" data-en="Download APK">تحميل APK مباشر</a>
