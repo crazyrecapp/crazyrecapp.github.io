@@ -295,6 +295,33 @@ body{overflow-x:clip}
   .promo-chips>div{padding:8px 11px;font-size:12.5px}
   .promo-line{padding:7px 16px}
 }
+
+/* order form (PREVIEW) */
+.ord{position:relative;max-width:680px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:24px;padding:30px}
+.ord label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:var(--txt)}
+.ord .f{margin-bottom:18px}
+.ord input[type=text],.ord input[type=tel]{width:100%;background:#0D1212;border:1px solid var(--line2);border-radius:14px;padding:13px 16px;color:var(--txt);font:inherit;font-size:16px;outline:none;transition:.15s}
+.ord input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,255,33,.16)}
+.ord input.bad{border-color:#ff6b6b}
+.durs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.durs label{margin:0;cursor:pointer;position:relative}
+.durs input{position:absolute;opacity:0;pointer-events:none}
+.durs span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:12px 6px;border-radius:14px;border:1px solid var(--line2);background:#0D1212;font-weight:700;font-size:15px;color:var(--mut);transition:.15s}
+.durs span b{font-weight:800;font-size:15px}
+.durs span em{font-style:normal;font-size:13px;font-weight:600;opacity:.8}
+.durs input:checked+span{background:var(--lime);color:#1C2604;border-color:var(--lime)}
+.durs input:focus-visible+span{box-shadow:0 0 0 3px rgba(183,255,33,.3)}
+.ord .hp{position:absolute;top:0;right:0;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.ord .err{color:#ff8f8f;font-size:13px;min-height:20px;margin:-6px 0 10px}
+.ord button.btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.ord .fine{color:var(--mut2);font-size:12.5px;margin-top:14px;text-align:center}
+.ok{display:none;text-align:center}
+.ok.show{display:block}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:rgba(183,255,33,.12);color:var(--lime);display:grid;place-items:center;margin:0 auto 14px}
+.ok h3{font-size:22px;margin-bottom:8px}
+.ok p{color:var(--mut);font-size:15px}
+.ok .box{margin:18px 0 0;padding:16px;border-radius:16px;border:1px dashed rgba(183,255,33,.35);background:rgba(183,255,33,.05);color:var(--txt);font-size:15px}
+@media (max-width:640px){.ord{padding:22px 18px}.durs{grid-template-columns:1fr 1fr}.durs .last{grid-column:1/-1}}
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-13J32YPZJ6"></script>
@@ -550,7 +577,41 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="cta-row">
       <a class="btn btn-lime" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" data-ar="اطلب كود على تيليجرام" data-en="Get a code on Telegram">اطلب كود على تيليجرام</a>
       <a class="btn btn-ghost" href="https://t.me/+yY5i_wYLg9E3NmRk" target="_blank" rel="noopener" data-ar="انضم لمجموعة الدعم" data-en="Join the support group">انضم لمجموعة الدعم</a>
-      <span class="note" data-ar="الأسعار والمدة بتتحدد وقت الطلب." data-en="Prices and durations are set when you order.">الأسعار والمدة بتتحدد وقت الطلب.</span>
+      <span class="note" data-ar="اختار المدة واطلب اشتراكك من الفورم تحت." data-en="Pick a duration and request your subscription with the form below.">اختار المدة واطلب اشتراكك من الفورم تحت.</span>
+    </div>
+  </div>
+</section>
+
+<section id="order" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-ar="اشترك" data-en="Subscribe">اشترك</div>
+      <h2 data-ar="اطلب كودك الشخصي" data-en="Request your personal code">اطلب كودك الشخصي</h2>
+      <p class="sub" data-ar="اكتب اسمك ورقم موبايلك واختار المدة، وهنكلمك على تيليجرام." data-en="Enter your name and phone number and pick a duration. We will reply on Telegram.">اكتب اسمك ورقم موبايلك واختار المدة، وهنكلمك على تيليجرام.</p>
+    </div>
+    <form class="ord" id="ordForm" novalidate autocomplete="off">
+      <div class="f"><label for="oName" data-ar="الاسم" data-en="Name">الاسم</label><input id="oName" name="name" type="text" maxlength="60" autocomplete="name"></div>
+      <div class="f"><label for="oPhone" data-ar="رقم الموبايل" data-en="Phone number">رقم الموبايل</label><input id="oPhone" name="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" style="text-align:start"></div>
+      <div class="f"><label data-ar="المدة" data-en="Duration">المدة</label>
+        <div class="durs">
+          <label><input type="radio" name="dur" value="1m" checked><span><b data-ar="شهر" data-en="1 month">شهر</b><em data-ar="25 ج.م" data-en="25 EGP">25 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="3m"><span><b data-ar="3 شهور" data-en="3 months">3 شهور</b><em data-ar="60 ج.م" data-en="60 EGP">60 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="6m"><span><b data-ar="6 شهور" data-en="6 months">6 شهور</b><em data-ar="90 ج.م" data-en="90 EGP">90 ج.م</em></span></label>
+          <label><input type="radio" name="dur" value="12m"><span><b data-ar="سنة" data-en="1 year">سنة</b><em data-ar="120 ج.م" data-en="120 EGP">120 ج.م</em></span></label>
+          <label class="last"><input type="radio" name="dur" value="36m"><span><b data-ar="3 سنين" data-en="3 years">3 سنين</b><em data-ar="300 ج.م" data-en="300 EGP">300 ج.م</em></span></label>
+        </div>
+      </div>
+      <input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+      <div class="err" id="oErr" role="alert"></div>
+      <button class="btn btn-lime" type="submit" data-ar="إرسال الطلب" data-en="Send request">إرسال الطلب</button>
+      <p class="fine" data-ar="بنستخدم بياناتك للتواصل معاك بخصوص الاشتراك بس." data-en="We only use your details to contact you about your subscription.">بنستخدم بياناتك للتواصل معاك بخصوص الاشتراك بس.</p>
+    </form>
+    <div class="ord ok" id="ordOk">
+      <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 data-ar="وصل طلبك" data-en="Request received">وصل طلبك</h3>
+      <p data-ar="حوّل المبلغ، وابعت صورة التحويل على تيليجرام، وهنبعتلك الكود." data-en="Make the transfer, send the receipt on Telegram, and we will send your code.">حوّل المبلغ، وابعت صورة التحويل على تيليجرام، وهنبعتلك الكود.</p>
+      <div class="box" data-ar="رقم التحويل (محفظة موبايل): <b dir='ltr' style='color:#B7FF21;letter-spacing:.5px'>01142422228</b>" data-en="Transfer number (mobile wallet): <b dir='ltr' style='color:#B7FF21;letter-spacing:.5px'>01142422228</b>">رقم التحويل (محفظة موبايل): <b dir="ltr" style="color:#B7FF21;letter-spacing:.5px">01142422228</b></div>
+      <div style="margin-top:18px"><a class="btn btn-ghost" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" data-ar="افتح تيليجرام" data-en="Open Telegram">افتح تيليجرام</a></div>
     </div>
   </div>
 </section>
@@ -567,7 +628,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="التسجيلات بتتمسح بعد التجربة؟" data-en="Are recordings deleted after the trial?">التسجيلات بتتمسح بعد التجربة؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="لا. التجربة المجانية تخلص، لكن تسجيلاتك بتفضل على الموبايل." data-en="No. The free trial ends, but your recordings stay on the phone.">لا. التجربة المجانية تخلص، لكن تسجيلاتك بتفضل على الموبايل.</p></div></div></div>
       <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="الكود الشخصي بيشتغل على كام موبايل؟" data-en="How many phones does a personal code work on?">الكود الشخصي بيشتغل على كام موبايل؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="موبايل واحد. ومدته أيام أو مدى الحياة حسب الكود اللي بتطلبه." data-en="One phone. Its duration is a set number of days or lifetime, depending on the code you request.">موبايل واحد. ومدته أيام أو مدى الحياة حسب الكود اللي بتطلبه.</p></div></div></div>
       <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="غيّرت موبايلي أو الكود ضاع، أعمل إيه؟" data-en="I changed my phone or lost my code, what now?">غيّرت موبايلي أو الكود ضاع، أعمل إيه؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="كلّمنا على تيليجرام وهنجهزلك كود بديل أو فك ربط للموبايل الجديد." data-en="Message us on Telegram and we will prepare a replacement code or unlink your old phone.">كلّمنا على تيليجرام وهنجهزلك كود بديل أو فك ربط للموبايل الجديد.</p></div></div></div>
-      <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="بكام الاشتراك؟" data-en="How much does it cost?">بكام الاشتراك؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="الأسعار والمدة بتتحدد وقت الطلب. اسأل على تيليجرام أو واتساب وهنرد عليك." data-en="Prices and durations are set when you order. Ask on Telegram or WhatsApp and we will reply.">الأسعار والمدة بتتحدد وقت الطلب. اسأل على تيليجرام أو واتساب وهنرد عليك.</p></div></div></div>
+      <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="بكام الاشتراك؟" data-en="How much does it cost?">بكام الاشتراك؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="الاشتراك من ٢٥ ج.م للشهر. املا فورم الطلب تحت وهنرد عليك على تيليجرام." data-en="Plans start at 25 EGP per month. Fill in the order form below and we will reply on Telegram.">الاشتراك من ٢٥ ج.م للشهر. املا فورم الطلب تحت وهنرد عليك على تيليجرام.</p></div></div></div>
 
       <div class="fgroup" data-ar="التسجيل" data-en="Recording">التسجيل</div>
       <div class="q"><button class="qh" type="button" aria-expanded="false"><h4 data-ar="محتاج روت؟" data-en="Do I need root?">محتاج روت؟</h4><span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="qa"><div class="qa-in"><p data-ar="لا. التطبيق بيستخدم Shizuku عشان يسجل الطرفين من غير روت، وفيه شرح بالفيديو على القناة." data-en="No. It uses Shizuku to record both sides without root, with a video guide on the channel.">لا. التطبيق بيستخدم Shizuku عشان يسجل الطرفين من غير روت، وفيه شرح بالفيديو على القناة.</p></div></div></div>
@@ -653,6 +714,28 @@ document.addEventListener('DOMContentLoaded',function(){
   var hs=[8,14,20,26,18,10,22,30,16,9,24,32,20,12,26,34,22,14,28,20,12,24,32,18,10,22,28,16,9,20,26,14,8,18,24,12];
   var w=document.getElementById('wave');
   if(w){hs.forEach(function(h){var b=document.createElement('i');b.style.height=h+'px';w.appendChild(b);});}
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('ordForm'),ok=document.getElementById('ordOk'),err=document.getElementById('oErr'),t0=Date.now();
+  var msg={ar:{name:'اكتب اسمك.',phone:'اكتب رقم موبايل صحيح.'},en:{name:'Please enter your name.',phone:'Please enter a valid phone number.'}};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var L=document.documentElement.lang==='en'?'en':'ar';
+    var n=f.name.value.trim(),p=f.phone.value.replace(/[\s\-()]/g,'');
+    f.name.classList.remove('bad');f.phone.classList.remove('bad');err.textContent='';
+    if(n.length<2){f.name.classList.add('bad');err.textContent=msg[L].name;return;}
+    if(!/^\+?[0-9\u0660-\u0669]{8,15}$/.test(p)){f.phone.classList.add('bad');err.textContent=msg[L].phone;return;}
+    if(f.website.value||Date.now()-t0<2500)return;
+    var d=p.replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)});
+    var b=f.querySelector('button[type=submit]');b.disabled=true;
+    fetch('https://crazyrec-orders.crazyrecapp.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:d,plan:f.dur.value,hp:f.website.value})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.ok)throw 0;
+      f.style.display='none';ok.classList.add('show');
+    }).catch(function(){b.disabled=false;err.textContent=L==='en'?'Something went wrong. Please try again or message us on Telegram.':'حصلت مشكلة. جرّب تاني أو كلمنا على تيليجرام.';});
+  });
 })();
 </script>
 </body>
