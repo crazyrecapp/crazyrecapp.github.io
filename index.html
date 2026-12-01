@@ -11,6 +11,30 @@ var FLASH_END='2027-01-01T00:00:00+02:00';
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>CRAZY REC — سجّل مكالماتك المهمة بسهولة</title>
+<meta name="description" content="تطبيق تسجيل المكالمات المصمم للمستخدم العربي: تسجيل تلقائي من الطرفين لمكالمات الموبايل وواتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك.">
+<link rel="canonical" href="https://crazyrec.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CRAZY REC">
+<meta property="og:title" content="CRAZY REC — سجّل مكالماتك المهمة بسهولة">
+<meta property="og:description" content="تطبيق تسجيل المكالمات المصمم للمستخدم العربي: تسجيل تلقائي من الطرفين لمكالمات الموبايل وواتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك.">
+<meta property="og:url" content="https://crazyrec.com/">
+<meta property="og:image" content="https://crazyrec.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تطبيق CRAZY REC لتسجيل المكالمات على أندرويد">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRAZY REC — سجّل مكالماتك المهمة بسهولة">
+<meta name="twitter:description" content="تطبيق تسجيل المكالمات المصمم للمستخدم العربي: تسجيل تلقائي من الطرفين لمكالمات الموبايل وواتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك.">
+<meta name="twitter:image" content="https://crazyrec.com/og-image.jpg">
+<meta name="theme-color" content="#0A0E0E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CRAZY REC", "operatingSystem": "Android", "applicationCategory": "UtilitiesApplication", "description": "تطبيق تسجيل المكالمات المصمم للمستخدم العربي: تسجيل تلقائي من الطرفين لمكالمات الموبايل وواتساب وتيليجرام، مع تفريغ صوتي وملخص بالعربي على جهازك.", "url": "https://crazyrec.com/", "image": "https://crazyrec.com/og-image.jpg", "inLanguage": ["ar", "en"]}</script>
 <style>
 @font-face{font-family:'Cairo';src:url('fonts/Cairo.ttf') format('truetype');font-weight:200 900;font-display:swap}
 :root{color-scheme:dark;
@@ -381,12 +405,25 @@ body{overflow-x:clip}
 .cd b{display:block;font-size:26px;font-weight:800;color:var(--lime);line-height:1.1;font-variant-numeric:tabular-nums}
 .cd span{display:block;font-size:11.5px;color:var(--mut);margin-top:3px}
 .flash .go{margin-top:14px;width:auto;display:inline-flex;padding:11px 26px;font-size:14.5px}
-.durs s{opacity:.8;font-size:13px;color:#ff9a9a;text-decoration-thickness:1.5px;margin-inline-end:4px}
-.durs input:checked+span s{opacity:.75;color:#7a1f1f}
-.durs span em{font-size:14px;opacity:1;font-weight:800}
+.durs s{font-size:12.5px;font-weight:500;color:#fff;text-decoration-line:line-through;text-decoration-color:#FF4040;text-decoration-thickness:1px;margin-inline-end:4px}
+.durs input:checked+span s{color:#1C2604;text-decoration-color:#D40F1F;text-decoration-thickness:1.2px}
+.durs span em{font-size:17px;opacity:1;font-weight:800}
 @media (max-width:360px){.cd b{font-size:22px}.flash{padding:16px 12px}}
 .tagline{margin:14px 0 12px;font-size:15.5px;font-weight:700;color:var(--lime);letter-spacing:.1px}
-</style>
+
+/* ===== image divider ===== */
+.dvd{position:relative;margin:0;padding:0}
+.dvd .wrap{padding:0 28px}
+.dvd-in{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px -30px rgba(183,255,33,.25)}
+.dvd-in img{display:block;width:100%;height:auto}
+.dvd-in:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,14,14,.0),rgba(10,14,14,.0) 70%,rgba(10,14,14,.25))}
+@media (max-width:640px){.dvd .wrap{padding:0 16px}.dvd-in{border-radius:20px}.dvd-in img{height:210px;object-fit:cover;object-position:34% 50%}}
+
+.dvd-cap{position:absolute;right:4.5%;top:50%;transform:translateY(-50%);width:30%;text-align:right;direction:rtl;font-weight:800;font-size:clamp(20px,2.6vw,34px);line-height:1.35;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+html[lang="en"] .dvd-cap{direction:ltr;text-align:right}
+.dvd-cap em{font-style:normal;color:var(--lime)}
+@media (max-width:640px){.dvd-cap{position:static;transform:none;width:auto;font-size:19px;padding:14px 18px 16px;text-align:center!important;background:linear-gradient(180deg,#0B1211,#0A0E0E);border-top:1px solid rgba(183,255,33,.22)}}
+.dvd-cap{top:46%!important;text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}.dvd-cap small{display:block;margin-top:8px;font-weight:400;font-size:.52em;line-height:1.5;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8)}@media(max-width:640px){.dvd-cap{top:auto!important}}</style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-13J32YPZJ6"></script>
 <script>
@@ -532,6 +569,10 @@ document.addEventListener('DOMContentLoaded',function(){
       <span data-ar="تحديثات من جوه التطبيق بحجم صغير، وتقارير أخطاء لو حصلت مشكلة" data-en="Small in-app updates, and error reports if something goes wrong">تحديثات من جوه التطبيق بحجم صغير، وتقارير أخطاء لو حصلت مشكلة</span>
     </div>
   </div>
+</section>
+
+<section class="dvd" style="padding:0 0 70px">
+  <div class="wrap"><div class="dvd-in"><img src="divider-1.webp" width="1400" height="467" loading="lazy" decoding="async" alt="شخص مرتاح على الكنبة بيستخدم موبايله وبجنبه أيقونات ماسنجر وواتساب وتيليجرام" data-alt-ar="شخص مرتاح على الكنبة بيستخدم موبايله وبجنبه أيقونات ماسنجر وواتساب وتيليجرام" data-alt-en="A man relaxing on a sofa using his phone, with Messenger, WhatsApp and Telegram icons beside him"><div class="dvd-cap" data-ar="مكالمات واتساب وماسنجر وتيليجرام، <em>كلها بتتسجل</em><small>تفريغ بالذكاء الاصطناعي وملخص لكل مكالمة، بجودة عالية وأوتوماتيك</small>" data-en="WhatsApp, Messenger and Telegram calls, <em>all recorded</em><small>AI transcription and a summary for every call, in high quality, automatically</small>">مكالمات واتساب وماسنجر وتيليجرام، <em>كلها بتتسجل</em><small>تفريغ بالذكاء الاصطناعي وملخص لكل مكالمة، بجودة عالية وأوتوماتيك</small></div></div></div>
 </section>
 
 <section id="videos" style="padding-top:0">
@@ -768,6 +809,7 @@ document.addEventListener('DOMContentLoaded',function(){
     document.querySelectorAll('[data-ar]').forEach(function(el){
       el.innerHTML = el.getAttribute('data-'+lang);
     });
+    document.querySelectorAll('[data-alt-ar]').forEach(function(el){el.alt=el.getAttribute('data-alt-'+lang)});
     this.textContent = lang==='ar' ? 'EN' : 'عربي';
   });
 
@@ -811,5 +853,22 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>(function(){var f=document.getElementById('flash');if(!f)return;var end=new Date(FLASH_END).getTime();var ids=['cdD','cdH','cdM','cdS'].map(function(i){return document.getElementById(i)});function p(n){return n<10?'0'+n:''+n}function t(){var d=end-Date.now();if(d<=0){f.style.display='none';document.querySelectorAll('.durs s').forEach(function(x){x.style.display='none'});return false}var s=Math.floor(d/1000);ids[0].textContent=p(Math.floor(s/86400));ids[1].textContent=p(Math.floor(s%86400/3600));ids[2].textContent=p(Math.floor(s%3600/60));ids[3].textContent=p(s%60);return true}if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})()</script><script>(function(){var p=document.getElementById('flashEnd');if(!p)return;var d=new Date(FLASH_END);function f(l){var o={timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'};return d.toLocaleDateString(l,o)}
 var m=new Date(d.getTime()-1000);function g(l){return m.toLocaleDateString(l,{timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'})}
-p.setAttribute('data-ar','العرض ينتهي نهاية يوم '+g('ar-EG')+' بتوقيت القاهرة');p.setAttribute('data-en','The offer ends at the end of '+g('en-GB')+', Cairo time');p.textContent=p.getAttribute('data-'+(document.documentElement.lang||'ar'))})()</script></body>
+p.setAttribute('data-ar','العرض ينتهي نهاية يوم '+g('ar-EG')+' بتوقيت القاهرة');p.setAttribute('data-en','The offer ends at the end of '+g('en-GB')+', Cairo time');p.textContent=p.getAttribute('data-'+(document.documentElement.lang||'ar'))})()</script>
+<style>
+.fab{position:fixed;left:14px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .25s}
+.fab.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+.fab a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(14,19,19,.92);border:1px solid rgba(183,255,33,.45);box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 14px rgba(183,255,33,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fab a svg{width:24px;height:24px;fill:#fff}
+.fab a.tg svg{fill:#B7FF21}
+.fab a:hover{background:#B7FF21}.fab a:hover svg{fill:#1C2604}
+@media (min-width:900px){.fab{left:22px;bottom:24px}.fab a{width:52px;height:52px}}
+</style>
+<div class="fab" id="fab">
+<a class="tg" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" aria-label="Telegram" data-aria-ar="تيليجرام" data-aria-en="Telegram"><svg viewBox="0 0 24 24"><path d="M9.78 15.17l-.4 4.2c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.55-2.1-1.54-1.73L1.37 9.9c-1.47.57-1.45 1.39-.25 1.76l5.5 1.71L19.4 5.36c.6-.4 1.15-.18.7.22z"/></svg></a>
+<a class="yt" href="https://www.youtube.com/@CrazyRecApp" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+</div>
+<script>(function(){var f=document.getElementById('fab');if(!f)return;var seen={};var ts=document.querySelectorAll('#download .btn,#order form,#order .btn');function upd(){var any=false;for(var k in seen)if(seen[k])any=true;f.classList.toggle('hide',any)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.__i]=e.isIntersecting});upd()});ts.forEach(function(t,i){t.__i=i;io.observe(t)})}
+var lb=document.getElementById('langBtn');function al(){var l=document.documentElement.lang||'ar';f.querySelector('.tg').setAttribute('aria-label',l=='ar'?'تيليجرام':'Telegram');f.querySelector('.yt').setAttribute('aria-label',l=='ar'?'يوتيوب':'YouTube')}if(lb)lb.addEventListener('click',function(){setTimeout(al,0)});al()})()</script>
+</body>
 </html>
