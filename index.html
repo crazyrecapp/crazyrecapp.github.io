@@ -351,6 +351,15 @@ body{overflow-x:clip}
 .ok .tick{width:56px;height:56px;border-radius:50%;background:rgba(183,255,33,.12);color:var(--lime);display:grid;place-items:center;margin:0 auto 14px}
 .ok h3{font-size:22px;margin-bottom:8px}
 .ok p{color:var(--mut);font-size:15px}
+.ok .pays{display:flex;gap:18px;align-items:center;justify-content:center;margin:18px 0 4px}
+.pm{display:block;height:30px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.pm.cash{width:30px;-webkit-mask-image:url(pay-cash.png);mask-image:url(pay-cash.png)}
+.pm.insta{width:47px;-webkit-mask-image:url(pay-insta.png);mask-image:url(pay-insta.png)}
+.ok .pays{color:var(--lime)}
+.ok .ask{margin:18px 0 12px;color:var(--txt);font-weight:700;font-size:15.5px}
+.tgbtn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px 12px 20px;border-radius:999px;background:rgba(183,255,33,.09);color:var(--lime);border:1px solid rgba(183,255,33,.5);font-weight:800;font-size:15.5px;text-decoration:none;box-shadow:0 0 0 2px rgba(183,255,33,.12)}
+.tgbtn svg{width:26px;height:26px;fill:currentColor}
+.tgbtn:hover{background:rgba(183,255,33,.16)}
 .ok .box{margin:18px 0 0;padding:16px;border-radius:16px;border:1px dashed rgba(183,255,33,.35);background:rgba(183,255,33,.05);color:var(--txt);font-size:15px}
 @media (max-width:640px){.ord{padding:22px 18px}.durs{grid-template-columns:1fr 1fr}.durs .last{grid-column:1/-1}}
 
@@ -723,7 +732,9 @@ document.addEventListener('DOMContentLoaded',function(){
       <h3 data-ar="وصل طلبك" data-en="Request received">وصل طلبك</h3>
       <p data-ar="حوّل المبلغ، وابعت صورة التحويل على تيليجرام، وهنبعتلك الكود." data-en="Make the transfer, send the receipt on Telegram, and we will send your code.">حوّل المبلغ، وابعت صورة التحويل على تيليجرام، وهنبعتلك الكود.</p>
       <div class="box" data-ar="رقم التحويل (محفظة موبايل): <b dir='ltr' style='color:#B7FF21;letter-spacing:.5px'>01142422228</b>" data-en="Transfer number (mobile wallet): <b dir='ltr' style='color:#B7FF21;letter-spacing:.5px'>01142422228</b>">رقم التحويل (محفظة موبايل): <b dir="ltr" style="color:#B7FF21;letter-spacing:.5px">01142422228</b></div>
-      <div style="margin-top:18px"><a class="btn btn-ghost" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" data-ar="افتح تيليجرام" data-en="Open Telegram">افتح تيليجرام</a></div>
+      <div class="pays" aria-label="Vodafone Cash, InstaPay" data-aria-ar="فودافون كاش وإنستاباي" data-aria-en="Vodafone Cash and InstaPay"><i class="pm cash" role="img" aria-label="Vodafone Cash"></i><i class="pm insta" role="img" aria-label="InstaPay"></i></div>
+      <p class="ask" data-ar="برجاء إرسال صورة التحويل لتفعيل الاشتراك" data-en="Please send the transfer receipt to activate your subscription">برجاء إرسال صورة التحويل لتفعيل الاشتراك</p>
+      <a class="tgbtn" href="https://t.me/CRAZY_REC" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 15.17l-.4 4.2c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.08c1.02.57 1.75.27 2.02-.94l3.66-17.15c.33-1.51-.55-2.1-1.54-1.73L1.37 9.9c-1.47.57-1.45 1.39-.25 1.76l5.5 1.71L19.4 5.36c.6-.4 1.15-.18.7.22z"/></svg><span data-ar="افتح تيليجرام" data-en="Open Telegram">افتح تيليجرام</span></a>
     </div>
   </div>
 </section>
